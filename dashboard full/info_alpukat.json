@@ -1,0 +1,54 @@
+{
+ "Anthracnose": {
+  "indo": "Antraknosa",
+  "tingkat": 5,
+  "ikon": "🍃",
+  "ringkas": "Penyakit jamur yang menimbulkan bercak coklat sampai hitam pada daun.",
+  "arti": "Pola daun mirip antraknosa, penyakit jamur yang umum pada alpukat dan sering muncul saat lembap.",
+  "ciri": [
+   "Bercak coklat sampai hitam, sering di tepi atau ujung daun",
+   "Jaringan di sekitar bercak mengering"
+  ],
+  "saran": [
+   "Pangkas dan musnahkan daun yang terserang",
+   "Jaga kebun tidak terlalu lembap",
+   "Tanyakan ke penyuluh pertanian soal fungisida yang sesuai"
+  ],
+  "mirip": "Bisa tertukar dengan daun terbakar matahari atau kekurangan hara."
+ },
+ "Nutrient Deficient": {
+  "indo": "Kekurangan hara",
+  "tingkat": 3,
+  "ikon": "🍃",
+  "ringkas": "Warna daun pucat atau tidak merata karena kekurangan unsur hara.",
+  "arti": "Pola daun mirip kekurangan unsur hara. Unsur yang kurang tidak bisa ditentukan dari foto saja.",
+  "ciri": [
+   "Daun pucat atau menguning",
+   "Warna tidak merata atau urat daun tetap hijau"
+  ],
+  "saran": [
+   "Periksa jadwal pemupukan",
+   "Pertimbangkan uji tanah",
+   "Tanyakan ke penyuluh pertanian soal pupuk yang sesuai"
+  ],
+  "mirip": "Bisa tertukar dengan daun tua atau serangan hama."
+ },
+ "Pest Infested": {
+  "indo": "Serangan hama",
+  "tingkat": 2,
+  "ikon": "🍃",
+  "ringkas": "Daun rusak karena hama, misalnya berlubang, keriting, atau berbintik.",
+  "arti": "Pola daun mirip bekas serangan hama. Jenis hama tidak bisa ditentukan dari foto saja.",
+  "ciri": [
+   "Lubang atau bekas gigitan",
+   "Daun keriting atau berbintik halus",
+   "Kadang terlihat serangga di daun"
+  ],
+  "saran": [
+   "Periksa bagian bawah daun dan ranting",
+   "Singkirkan daun yang rusak berat",
+   "Tanyakan ke penyuluh pertanian untuk pengendalian yang sesuai"
+  ],
+  "mirip": "Bisa tertukar dengan antraknosa bila bercaknya kecil."
+ }
+}

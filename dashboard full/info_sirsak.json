@@ -1,0 +1,106 @@
+{
+ "Cutting Caterpillar": {
+  "indo": "Daun dimakan ulat",
+  "tingkat": 2,
+  "ikon": "🍃",
+  "ringkas": "Daun tampak terpotong atau berlubang bekas gigitan ulat.",
+  "arti": "Pola kerusakan daun mirip bekas dimakan ulat. Ini kerusakan karena hama, bukan penyakit jamur atau bakteri.",
+  "ciri": [
+   "Tepi atau badan daun terpotong tidak beraturan",
+   "Ada lubang bekas gigitan",
+   "Kadang terlihat ulat atau kotorannya"
+  ],
+  "saran": [
+   "Periksa bagian bawah daun dan ranting dan cari ulatnya",
+   "Ambil ulat dengan tangan bila jumlahnya sedikit",
+   "Tanyakan ke penyuluh pertanian bila serangan meluas"
+  ],
+  "mirip": "Bisa tertukar dengan daun berlubang karena bercak atau serangan kumbang."
+ },
+ "Cutting Weevil": {
+  "indo": "Daun dipotong kumbang",
+  "tingkat": 2,
+  "ikon": "🍃",
+  "ringkas": "Daun tampak terpotong rapi oleh kumbang kecil (kumbang moncong).",
+  "arti": "Pola kerusakan daun mirip bekas gigitan kumbang pemotong daun, biasanya berupa potongan di tepi daun.",
+  "ciri": [
+   "Potongan di tepi daun, sering berbentuk setengah lingkaran",
+   "Daun muda lebih sering terserang"
+  ],
+  "saran": [
+   "Periksa daun muda dan pucuk",
+   "Singkirkan daun yang rusak berat",
+   "Tanyakan ke penyuluh pertanian untuk pengendalian yang sesuai"
+  ],
+  "mirip": "Bisa tertukar dengan bekas gigitan ulat."
+ },
+ "Die Back": {
+  "indo": "Mati pucuk",
+  "tingkat": 6,
+  "ikon": "🍃",
+  "ringkas": "Ranting atau pucuk mengering dan mati dari ujung ke arah pangkal.",
+  "arti": "Pola daun mirip gejala mati pucuk: daun mengering dan ranting mati mulai dari ujung. Penyebabnya bisa beragam, misalnya jamur atau kerusakan akar.",
+  "ciri": [
+   "Daun mengering dan menggulung dari ujung",
+   "Ranting atau pucuk menghitam atau mengering"
+  ],
+  "saran": [
+   "Pangkas ranting yang mati sampai bagian yang masih sehat",
+   "Musnahkan hasil pangkasan, jangan ditumpuk di kebun",
+   "Tanyakan ke penyuluh pertanian untuk penyebab dan penanganannya"
+  ],
+  "mirip": "Bisa tertukar dengan daun kering karena kurang air."
+ },
+ "White Fly": {
+  "indo": "Serangan kutu kebul",
+  "tingkat": 4,
+  "ikon": "🍃",
+  "ringkas": "Serangga kecil putih menghisap cairan daun dan melemahkan tanaman.",
+  "arti": "Pola daun mirip serangan kutu kebul (white fly), serangga kecil putih yang bergerombol di bagian bawah daun.",
+  "ciri": [
+   "Serangga kecil putih di bawah daun",
+   "Daun menguning atau melemah",
+   "Kadang ada lapisan lengket atau jelaga hitam"
+  ],
+  "saran": [
+   "Periksa bagian bawah daun",
+   "Semprot air untuk merontokkan serangga pada serangan ringan",
+   "Tanyakan ke penyuluh pertanian bila serangan meluas"
+  ],
+  "mirip": "Bisa tertukar dengan daun yang menguning karena penyebab lain."
+ },
+ "Spot": {
+  "indo": "Bercak daun",
+  "tingkat": 3,
+  "ikon": "🍃",
+  "ringkas": "Daun berbintik atau bercak coklat kehitaman.",
+  "arti": "Daun memiliki bercak. Dari foto saja penyebab pastinya tidak bisa dipastikan; bisa jamur, bakteri, atau kerusakan lain.",
+  "ciri": [
+   "Bintik atau bercak coklat kehitaman",
+   "Bercak tersebar di permukaan daun"
+  ],
+  "saran": [
+   "Periksa daun lain di pohon yang sama",
+   "Petik dan musnahkan daun yang bercaknya banyak",
+   "Tanyakan ke penyuluh pertanian untuk memastikan penyebabnya"
+  ],
+  "mirip": "Bisa tertukar dengan daun tua yang wajar berbintik atau dengan bekas hama."
+ },
+ "Yellow": {
+  "indo": "Daun menguning",
+  "tingkat": 1,
+  "ikon": "🍃",
+  "ringkas": "Daun berwarna kuning sebagian atau seluruhnya.",
+  "arti": "Daun menguning bisa karena daun tua, kekurangan hara, kekurangan atau kelebihan air, atau serangan hama dan penyakit.",
+  "ciri": [
+   "Warna kuning menggantikan hijau",
+   "Kadang disertai bintik coklat"
+  ],
+  "saran": [
+   "Periksa penyiraman dan kondisi tanah",
+   "Periksa apakah ada hama di bawah daun",
+   "Tanyakan ke penyuluh pertanian bila banyak daun menguning"
+  ],
+  "mirip": "Daun tua yang rontok secara alami juga menguning dan tidak selalu tanda penyakit."
+ }
+}
