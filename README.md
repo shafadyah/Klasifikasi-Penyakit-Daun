@@ -1,105 +1,120 @@
-# Klasifikasi Penyakit Daun
+# CekDaun
 
-Proyek klasifikasi penyakit pada daun **mangga**, **sirsak**, dan **alpukat** menggunakan deep learning, lengkap dengan dashboard interaktif berbasis Streamlit.
+Aplikasi web untuk memeriksa kesehatan daun pohon buah dari foto. Saat ini mendukung **mangga**, **alpukat**, dan **sirsak**. Setiap pohon memiliki model sendiri berbasis **MobileNetV2** (transfer learning).
 
-## Isi Repository
+> Hasil aplikasi berupa **dugaan awal**, bukan diagnosis resmi. Keputusan akhir tetap pada penyuluh pertanian.
 
-```
-Klasifikasi-Penyakit-Daun/
-├── dashboard full/          # Aplikasi dashboard Streamlit
-│   ├── app.py               # Program utama dashboard
-│   ├── .streamlit/          # Pengaturan tema (config.toml)
-│   ├── confusion_matrix_*.png   # Hasil evaluasi model (alpukat, sirsak)
-│   ├── kurva_latihan_*.png      # Kurva akurasi/loss saat pelatihan
-│   ├── kelas_*.json         # Daftar kelas penyakit per tanaman
-│   └── info_*.json          # Informasi penyakit per tanaman
-├── dataset/                 # Contoh dataset (lihat bagian Dataset)
-├── kode program training/   # Notebook (.ipynb) untuk melatih model
-└── README.md
-```
+## Latar belakang
 
-## Penjelasan Folder
+Pohon buah sering diperbanyak dengan okulasi, sambung pucuk, atau stek, yang memakai bahan dari pohon induk. Pohon induk yang sakit dapat menularkan penyakit ke bibit. CekDaun membantu menyaring kesehatan daun dari foto sebagai langkah awal memilih pohon induk dan bibit yang sehat. Aplikasi ini tidak memperbanyak pohon.
 
-| Folder | Fungsi |
-|---|---|
-| `dashboard full` | Dashboard Streamlit untuk mengunggah foto daun dan melihat hasil klasifikasi serta informasi penyakitnya. Berisi juga grafik evaluasi model. |
-| `dataset` | Contoh data gambar daun yang dipakai dalam proyek. |
-| `kode program training` | Notebook Jupyter untuk pelatihan model per jenis tanaman (alpukat, sirsak). |
+## Fitur
 
-## Dataset
+- Pilih jenis pohon, lalu unggah foto daun atau ambil dengan kamera.
+- Hasil berupa kondisi daun, persentase keyakinan, tingkat keparahan, dan saran awal.
+- Jika keyakinan di bawah 75%, aplikasi menjawab "tidak dapat memastikan".
+- Kamus penyakit dan ringkasan sesi, yang dapat diunduh sebagai ZIP.
 
-- **Mangga:** menggunakan dataset publik **MangoLeafBD**. Hak cipta dan lisensi mengikuti pemilik dataset aslinya.
-- **Alpukat dan sirsak:** dikumpulkan sendiri dan dari sumber terbuka.
-- File zip dataset lengkap **tidak diunggah ke GitHub** karena ukurannya besar. Dataset lengkap tersedia di Google Drive:
-  [Folder Dataset (Google Drive)](https://drive.google.com/drive/folders/14MTewFvpNQkeyRxQEJ5j5argPS_5S6o4)
+## Model dan hasil
 
-## Arsitektur Sistem
+| Pohon | Jumlah kelas | Akurasi uji | Dataset |
+|---|---|---|---|
+| Mangga | 8 | 98,3% | MangoLeafBD |
+| Alpukat | 4 | 82,9% | Avocado Leaves (Roboflow, AvoCare) |
+| Sirsak | 7 | 99,3% | SoursopBD dan dataset sirsak Indonesia (Roboflow) |
 
-Alur kerja keseluruhan sistem, dari pengumpulan data sampai hasil tampil di dashboard:
+**Catatan:** angka di atas berasal dari data uji dataset publik. Foto yang mirip ikut masuk ke data latih dan uji, jadi ketepatan pada foto lapangan bisa lebih rendah dan belum diverifikasi dengan label ahli.
+
+## Arsitektur
+
+### Alur sistem
 
 ```mermaid
 flowchart LR
-    A[Dataset gambar daun<br/>mangga, sirsak, alpukat] --> B[Pra-pemrosesan<br/>resize, normalisasi, augmentasi]
-    B --> C[Pelatihan model<br/>notebook .ipynb]
-    C --> D[Evaluasi<br/>confusion matrix + kurva latihan]
-    C --> E[Model terlatih]
-    E --> F[Dashboard Streamlit<br/>app.py]
-    G[Pengguna unggah foto daun] --> F
-    F --> H[Prediksi kelas penyakit]
-    H --> I[Informasi penyakit<br/>kelas_*.json, info_*.json]
+    A["Dataset publik<br/>mangga, alpukat, sirsak"] --> B["Pelatihan di Google Colab<br/>MobileNetV2, satu model per pohon"]
+    B --> C["Berkas model<br/>model_pohon.keras<br/>kelas_pohon.json<br/>metrik_pohon.json"]
+    C --> D["Aplikasi web Streamlit<br/>CekDaun"]
+    E["Pengguna<br/>pilih pohon, unggah foto daun"] --> D
+    D --> F["Hasil<br/>kondisi, keyakinan,<br/>tingkat, saran"]
 ```
 
-### Komponen
+### Arsitektur aplikasi
 
-| Komponen | Peran |
-|---|---|
-| Dataset | Gambar daun per kelas penyakit untuk setiap jenis tanaman. |
-| Pra-pemrosesan | Mengubah ukuran dan menormalkan gambar agar sesuai dengan masukan model. |
-| Pelatihan | Dijalankan di notebook pada folder `kode program training`. |
-| Evaluasi | Menghasilkan `confusion_matrix_*.png` dan `kurva_latihan_*.png`. |
-| Dashboard | `app.py` memuat model, menerima foto dari pengguna, lalu menampilkan hasil prediksi. |
-| Data pendukung | `kelas_*.json` berisi nama kelas, `info_*.json` berisi keterangan penyakit. |
+```mermaid
+flowchart TD
+    U["Foto daun"] --> P["Pilih pohon"]
+    P --> M{"Model pohon<br/>tersedia di folder?"}
+    M -- "ya" --> R["Rapikan foto<br/>ubah ukuran 224 x 224"]
+    M -- "tidak" --> X["Pohon tidak muncul<br/>di pilihan"]
+    R --> N["Model MobileNetV2<br/>pohon terpilih"]
+    N --> K{"Keyakinan<br/>75% atau lebih?"}
+    K -- "ya" --> H["Tampilkan kondisi,<br/>tingkat, dan saran"]
+    K -- "tidak" --> T["Tampilkan<br/>tidak dapat memastikan"]
+```
 
-## Arsitektur Model
+### Arsitektur model
 
-| Item | Keterangan |
-|---|---|
-| Jenis model | (isi: contoh CNN, MobileNetV2, ResNet, dll.) |
-| Ukuran masukan | (isi: contoh 224 x 224 x 3) |
-| Lapisan utama | (isi) |
-| Fungsi aktivasi keluaran | Softmax (klasifikasi beberapa kelas) |
-| Optimizer / loss | (isi: contoh Adam / categorical crossentropy) |
-| Epoch / batch size | (isi) |
-| Model terpisah per tanaman | Alpukat dan sirsak dilatih di notebook masing-masing |
+```mermaid
+flowchart TD
+    I["Input foto<br/>224 x 224 x 3"] --> A1["Augmentasi acak<br/>flip, rotasi, zoom, kontras, kecerahan<br/>hanya saat latihan"]
+    A1 --> A2["Preprocess MobileNetV2"]
+    A2 --> A3["MobileNetV2<br/>bobot ImageNet, dibekukan<br/>keluaran 1.280 fitur"]
+    A3 --> A4["Global average pooling"]
+    A4 --> A5["Dropout 0,3"]
+    A5 --> A6["Dense + softmax<br/>satu probabilitas per kelas"]
+    A6 --> O["Kelas dengan probabilitas tertinggi"]
 
-## Cara Menjalankan Dashboard
+    style A3 fill:#2E7D32,color:#ffffff
+    style A6 fill:#FFF1E0,stroke:#B45309
+```
 
-1. Pastikan Python 3.9 atau lebih baru sudah terpasang.
-2. Clone repository ini:
-   ```bash
-   git clone https://github.com/shafadyah/Klasifikasi-Penyakit-Daun.git
-   cd "Klasifikasi-Penyakit-Daun/dashboard full"
-   ```
-3. Pasang library yang dibutuhkan (sesuaikan dengan isi `app.py`):
-   ```bash
-   pip install streamlit tensorflow pillow numpy
-   ```
-4. Jalankan dashboard:
-   ```bash
-   streamlit run app.py
-   ```
+Hanya lapisan **Dense + softmax** yang dilatih (kotak oranye). Bagian MobileNetV2 dibekukan (kotak hijau). Pelatihan memakai Adam dengan learning rate 0,001, bobot kelas seimbang, dan early stopping. Pembagian data 70% latih, 15% validasi, 15% uji, dibagi per kelas.
 
-## Cara Melatih Ulang Model
+## Struktur folder
 
-1. Unduh dataset dari tautan Google Drive di atas dan ekstrak.
-2. Buka notebook di folder `kode program training` dengan Jupyter Notebook atau Google Colab.
-3. Sesuaikan lokasi folder dataset di dalam notebook, lalu jalankan semua sel.
+```
+app.py                              aplikasi Streamlit
+requirements.txt
+mangga_mobilenetv2_final.keras      model mangga
+nama_kelas.json
+model_<pohon>.keras                 model pohon lain
+kelas_<pohon>.json
+metrik_<pohon>.json                 opsional: akurasi, F1, jumlah foto, sumber data
+info_<pohon>.json                   opsional: keterangan penyakit
+```
 
-## Catatan
+Aplikasi mendeteksi pohon dari berkas di folder. Untuk menambah pohon baru, letakkan `model_<pohon>.keras` dan `kelas_<pohon>.json` di folder yang sama dengan `app.py`.
 
-- File model berukuran besar (misalnya `.h5`) tidak disertakan di repository ini.
-- Hasil klasifikasi bersifat alat bantu dan bukan pengganti diagnosis ahli pertanian.
+## Menjalankan
 
-## Penulis
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-Shafa Dyah Ayu Zahra
+Buka `http://localhost:8501`. Pemuatan pertama dapat memakan waktu satu menit karena TensorFlow dan model dimuat.
+
+## Melatih model
+
+Gunakan notebook Colab `Latih_Model_Per_Pohon_MobileNetV2.ipynb`. Ubah `POHON`, `ZIP_DI_DRIVE`, `NAMA_DATASET`, dan `FOLDER_SIMPAN`, lalu jalankan semua sel. Hasilnya `model_<pohon>.keras`, `kelas_<pohon>.json`, dan `metrik_<pohon>.json`. Dataset disusun sebagai satu folder per kelas.
+
+## Keterbatasan
+
+- Hanya mengenali kondisi yang ada di data latih.
+- Model sensitif terhadap latar dan cahaya foto. Gunakan foto satu daun, dekat, dan terang.
+- Foto lapangan belum diverifikasi dengan label ahli.
+- Tingkat keparahan adalah penilaian umum untuk membantu membaca hasil, bukan standar baku.
+- Sawo, salak, dan kelengkeng belum tersedia.
+
+## Sumber data
+
+Dataset tidak disertakan di repositori. Periksa lisensi tiap dataset sebelum memakainya ulang.
+
+- MangoLeafBD (Mendeley Data)
+- Avocado Leaves, AvoCare (Roboflow Universe, CC BY 4.0)
+- SoursopBD (Mendeley Data, DOI 10.17632/hjrhrt5hs8)
+- Deteksi penyakit pada daun sirsak (Roboflow Universe, CC BY 4.0)
+
+## Teknologi
+
+Python, TensorFlow/Keras, MobileNetV2, Streamlit, Google Colab.
