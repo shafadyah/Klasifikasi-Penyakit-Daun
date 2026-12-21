@@ -70,33 +70,130 @@ flowchart TD
 
 Hanya lapisan **Dense + softmax** yang dilatih (kotak oranye). Bagian MobileNetV2 dibekukan (kotak hijau). Pelatihan memakai Adam dengan learning rate 0,001, bobot kelas seimbang, dan early stopping. Pembagian data 70% latih, 15% validasi, 15% uji, dibagi per kelas.
 
-## Struktur folder
+## Struktur repositori
 
 ```
-app.py                              aplikasi Streamlit
-requirements.txt
-mangga_mobilenetv2_final.keras      model mangga
-nama_kelas.json
-model_<pohon>.keras                 model pohon lain
-kelas_<pohon>.json
-metrik_<pohon>.json                 opsional: akurasi, F1, jumlah foto, sumber data
-info_<pohon>.json                   opsional: keterangan penyakit
+Klasifikasi-Penyakit-Daun/
+├── README.md
+├── dashboard full/                           aplikasi web (Streamlit)
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── mangga_mobilenetv2_final.keras        model mangga
+│   ├── nama_kelas.json
+│   ├── model_alpukat.keras                   model alpukat
+│   ├── kelas_alpukat.json
+│   ├── model_sirsak.keras                    model sirsak
+│   ├── kelas_sirsak.json
+│   ├── metrik_<pohon>.json                   opsional: akurasi, F1, sumber data
+│   └── info_<pohon>.json                     opsional: keterangan penyakit
+├── kode program training/                    notebook pelatihan (Google Colab)
+└── dataset/                                  data yang dipakai untuk pelatihan
 ```
 
-Aplikasi mendeteksi pohon dari berkas di folder. Untuk menambah pohon baru, letakkan `model_<pohon>.keras` dan `kelas_<pohon>.json` di folder yang sama dengan `app.py`.
+Aplikasi mendeteksi pohon dari berkas di folder `dashboard full`. Pohon yang berkas modelnya tidak ada tidak akan muncul di pilihan. Untuk menambah pohon baru, letakkan `model_<pohon>.keras` dan `kelas_<pohon>.json` di folder yang sama dengan `app.py`.
 
-## Menjalankan
+> Nama folder `dashboard full` dan `kode program training` memakai spasi, jadi di terminal tulis dengan tanda kutip, misalnya `cd "dashboard full"`.
+
+## Cara menjalankan aplikasi dari GitHub
+
+Langkah di bawah ditulis untuk **Windows** dengan **Visual Studio Code**. Di macOS atau Linux, bedanya hanya pada perintah mengaktifkan lingkungan virtual (lihat langkah 4).
+
+### Yang dibutuhkan
+
+- Python 3.10 sampai 3.12 (diuji dengan 3.11). Pastikan Python tercantum di PATH.
+- Git, atau cukup unduh repositori sebagai ZIP.
+- Ruang disk sekitar 1 GB untuk TensorFlow, dan koneksi internet saat memasang paket.
+
+### Langkah-langkah
+
+**1. Unduh repositori**
+
+```bash
+git clone https://github.com/shafadyah/Klasifikasi-Penyakit-Daun.git
+cd Klasifikasi-Penyakit-Daun
+```
+
+Atau klik **Code → Download ZIP** di halaman GitHub, lalu ekstrak.
+
+**2. Buka folder aplikasi di VS Code**
+
+Pilih **File → Open Folder**, lalu buka folder `dashboard full` (yang berisi `app.py`). Buka terminal lewat **Terminal → New Terminal**. Pastikan ujung baris terminal berakhir dengan `...\dashboard full>`. Jika belum, pindah folder dari folder utama repositori:
+
+```bash
+cd "dashboard full"
+```
+
+**3. Buat lingkungan virtual (cukup sekali)**
+
+```bash
+python -m venv .venv
+```
+
+**4. Aktifkan lingkungan virtual**
+
+Windows (PowerShell):
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Jika muncul pesan bahwa skrip dinonaktifkan, jalankan sekali `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, lalu ulangi. Atau pakai Command Prompt: `.venv\Scripts\activate.bat`.
+
+macOS atau Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Setelah aktif, awal baris terminal menampilkan `(.venv)`.
+
+**5. Pasang paket (cukup sekali)**
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
 ```
 
-Buka `http://localhost:8501`. Pemuatan pertama dapat memakan waktu satu menit karena TensorFlow dan model dimuat.
+Pemasangan TensorFlow dapat memakan waktu beberapa menit.
+
+**6. Jalankan aplikasi**
+
+```bash
+python -m streamlit run app.py
+```
+
+Browser akan terbuka di `http://localhost:8501`. Jika tidak, ketik alamat itu sendiri. Pemuatan pertama dapat memakan waktu sekitar satu menit karena TensorFlow dan model dimuat. Selama itu halaman tampak kosong, dan itu normal.
+
+**7. Menghentikan aplikasi**
+
+Klik terminal, lalu tekan `Ctrl + C`. Atau tutup terminal dengan **Kill Terminal**.
+
+### Pemakaian berikutnya
+
+Cukup buka terminal di folder aplikasi, aktifkan lingkungan virtual (langkah 4), lalu jalankan langkah 6.
+
+### Cara memakai aplikasi
+
+1. Pilih jenis pohon di bagian atas halaman.
+2. Unggah satu atau beberapa foto daun, atau ambil dengan kamera.
+3. Baca hasilnya: kondisi daun, persentase keyakinan, tingkat keparahan, dan saran.
+4. Buka tab **Ringkasan sesi** untuk melihat semua foto yang diperiksa dan mengunduhnya sebagai ZIP.
+
+Untuk hasil terbaik, foto **satu daun**, dari dekat, dengan cahaya cukup dan latar polos.
+
+### Masalah yang sering muncul
+
+| Pesan atau gejala | Penyebab dan solusi |
+|---|---|
+| `No module named streamlit` | Lingkungan virtual belum aktif, atau paket belum dipasang. Ulangi langkah 4 dan 5. Jangan memakai tombol ▶ (Run) di VS Code, karena memakai Python lain. |
+| `File does not exist: app.py` | Terminal belum berada di folder aplikasi. Jalankan `cd "dashboard full"` dari folder utama repositori. |
+| Pilihan **Mangga** tidak muncul | `mangga_mobilenetv2_final.keras` dan `nama_kelas.json` tidak ada di folder yang sama dengan `app.py`. Aplikasi menampilkan peringatan kuning. |
+| Halaman kosong beberapa saat | Normal. TensorFlow dan model sedang dimuat. Tunggu sekitar satu menit, lalu muat ulang dengan F5. |
+| Pemasangan TensorFlow gagal | Cek versi Python (harus 3.10 sampai 3.12) dengan `python --version`, lalu buat ulang lingkungan virtual. |
+| Port 8501 sudah dipakai | Jalankan dengan port lain: `python -m streamlit run app.py --server.port 8502`. |
 
 ## Melatih model
 
-Gunakan notebook Colab `Latih_Model_Per_Pohon_MobileNetV2.ipynb`. Ubah `POHON`, `ZIP_DI_DRIVE`, `NAMA_DATASET`, dan `FOLDER_SIMPAN`, lalu jalankan semua sel. Hasilnya `model_<pohon>.keras`, `kelas_<pohon>.json`, dan `metrik_<pohon>.json`. Dataset disusun sebagai satu folder per kelas.
+Gunakan notebook Colab di folder `kode program training` (`Latih_Model_Per_Pohon_MobileNetV2.ipynb`). Ubah `POHON`, `ZIP_DI_DRIVE`, `NAMA_DATASET`, dan `FOLDER_SIMPAN`, lalu jalankan semua sel. Hasilnya `model_<pohon>.keras`, `kelas_<pohon>.json`, dan `metrik_<pohon>.json`. Dataset disusun sebagai satu folder per kelas.
 
 ## Keterbatasan
 
@@ -108,7 +205,7 @@ Gunakan notebook Colab `Latih_Model_Per_Pohon_MobileNetV2.ipynb`. Ubah `POHON`, 
 
 ## Sumber data
 
-Dataset tidak disertakan di repositori. Periksa lisensi tiap dataset sebelum memakainya ulang.
+Data pelatihan ada di folder `dataset`. Hak cipta dan lisensi tetap milik pembuat dataset aslinya, jadi periksa lisensi masing-masing sebelum memakainya ulang.
 
 - MangoLeafBD (Mendeley Data)
 - Avocado Leaves, AvoCare (Roboflow Universe, CC BY 4.0)
